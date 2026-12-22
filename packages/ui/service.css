@@ -1,0 +1,65 @@
+.service-check {
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 18px;
+}
+.service-check h2 {
+  font-size: 18px;
+}
+.service-row,
+.service-check li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.service-check button,
+.service-row p {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.service-check button {
+  background: var(--soft);
+  border: 1px solid #414754;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-weight: 650;
+}
+.service-check button:hover {
+  border-color: var(--accent);
+}
+.service-row p {
+  color: var(--muted);
+  margin-block-start: 6px;
+}
+.service-check[data-state="ready"] p svg {
+  color: var(--accent);
+}
+.service-check[data-state="offline"] p {
+  color: var(--danger);
+}
+.service-check .samples {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.service-check .samples ul {
+  padding: 0;
+  margin-block: 12px;
+}
+.service-check li {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.service-check li small {
+  color: var(--muted);
+}
+.service-check .samples p {
+  margin-block: 10px;
+}

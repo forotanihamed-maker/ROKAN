@@ -51,6 +51,10 @@ android/gradle-local.properties
 .packages
 .flutter-plugins
 .flutter-plugins-dependencies
+**/android/gradlew
+**/android/gradlew.bat
+**/android/gradle/wrapper/gradle-wrapper.jar
+**/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
 **/flutter/ephemeral/
 .gradle/
 .kotlin/
@@ -111,6 +115,7 @@ backups/
 *.db-shm
 *.dump
 *.backup
+*.rokan-backup
 *.bak
 backup.sql
 dump.sql

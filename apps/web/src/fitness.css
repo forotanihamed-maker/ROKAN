@@ -1,0 +1,88 @@
+.fit-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 32px);
+}
+.fit-card h2 { font-size: clamp(18px, 2vw, 24px); line-height: 1.65; }
+.fit-login, .fit-sync { display: grid; gap: 14px; align-content: start; }
+.fit-login {
+  margin-block-end: 20px;
+  background: radial-gradient(ellipse at 9% 0, #3a384b 0, transparent 57%), var(--surface);
+  grid-template-columns: minmax(0, 480px);
+  justify-content: center;
+}
+.fit-space {
+  display: grid;
+  grid-template-columns: minmax(210px, 27%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-block-end: 20px;
+}
+.fit-space > div { min-width: 0; }
+.fit-eyebrow, .fit-ok, .fit-sync button, .fit-actions, .fit-avatar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fit-actions, .fit-avatar { flex-wrap: wrap; }
+.fit-eyebrow, .fit-ok { color: var(--accent); font-weight: 700; font-size: 14px; }
+.fit-ok, .fit-error { margin-block: 4px 10px; }
+.fit-error { color: var(--danger); font-size: 14px; }
+.fit-help, .fit-simulator { display: block; color: var(--muted); line-height: 1.85; font-size: 14px; }
+.fit-simulator { border-top: 1px solid #ffffff20; padding-block-start: 14px; font-size: 13px; }
+.fit-simulator bdi { display: block; font-family: monospace; overflow-wrap: anywhere; user-select: all; }
+.fit-sync button, .fit-actions button, .fit-file { color: #decaff; min-height: 42px; font-size: 14px; font-weight: 700; }
+.fit-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; background: var(--bg); border-radius: 14px; }
+.fit-tabs button, .fit-pick button {
+  min-height: 42px;
+  font-size: 14px;
+  color: var(--muted);
+  border-radius: 10px;
+  font-weight: 600;
+}
+.fit-input { display: grid; font-size: 14px; font-weight: 600; gap: 7px; align-content: start; min-width: 0; }
+.fit-input input {
+  width: 100%; min-width: 0; min-height: 50px;
+  padding: 9px 14px;
+  background: var(--bg); border-radius: 12px; color: var(--text);
+  border: 1px solid #383d4b; font-size: 17px;
+}
+.fit-input span { position: relative; }
+.fit-input span input { padding-inline-end: 68px; }
+.fit-input span small { position: absolute; inset-inline-start: 12px; inset-block-start: 14px; color: var(--muted); font-weight: 400; }
+.fit-avatar { gap: 16px; }
+.fit-avatar > img, .fit-avatar > span {
+  width: 78px; height: 78px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--soft); border: 1px solid #474259; color: #decaff;
+}
+.fit-file { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.fit-file > input[type=file] { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.fit-input input[aria-invalid=true] { border-color: var(--danger); }
+.fit-input input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fit-file:focus-within { outline: 2px solid var(--accent); }
+.fit-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block: 24px; }
+.fit-pick { margin-block-end: 20px; }
+.fit-pick legend { padding: 0; font-size: 15px; font-weight: 700; margin-block-end: 8px; }
+.fit-pick > div { display: flex; gap: 7px; flex-wrap: wrap; }
+.fit-pick button { padding: 6px 14px; background: var(--soft); border: 1px solid #383d4b; color: var(--text); }
+.fit-sync button + button { color: var(--muted); }
+.fit-sync button:hover, .fit-actions button:hover, .fit-file:hover { text-decoration: underline; }
+.fit-tabs button[aria-pressed=true] { background: #32363f; color: var(--text); }
+.fit-card button:disabled { opacity: .58; cursor: wait; }
+.fit-pick button:hover { border-color: var(--muted); }
+.fit-pick button[aria-pressed=true] { background: #d0fa4714; border-color: #b7d456; color: var(--accent); }
+.fit-pick small.fit-help { margin-block-start: 8px; }
+.fit-card .primary { width: 100%; justify-content: center; height: auto; min-height: 50px; white-space: normal; }
+@media (max-width: 760px) {
+  .fit-space { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .fit-sync { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .fit-sync .fit-help { flex-basis: 100%; }
+  .fit-login { background: var(--surface); }
+}
+@media (max-width: 420px) {
+  .fit-metrics { grid-template-columns: minmax(0, 1fr); }
+  .fit-avatar > img, .fit-avatar > span { width: 56px; height: 56px; }
+  .fit-card .fit-pick button { padding-inline: 10px; }
+}

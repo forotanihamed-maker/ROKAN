@@ -1,0 +1,15 @@
+.member-desk, .member-decision { overflow-wrap: anywhere; }
+.member-desk .member-search { display: grid; grid-template-columns: minmax(0,1fr) minmax(150px, 23%) auto auto; }
+.member-desk h2 { font-size: 17px; margin-block-end: 10px; }
+.member-desk bdi { font: 13px/1.7 monospace; color: var(--muted); user-select: all; }
+.member-name small, .member-desk time { display: block; font-size: 13px; color: var(--muted); }
+.member-name strong { font-size: 17px; }
+.member-columns { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); gap: 16px; }
+.member-line, .member-case { padding-block: 16px; display: grid; gap: 8px; }
+.member-line + .member-line { border-block-start: 1px solid var(--line); }
+.member-note { padding: 14px; background: var(--bg); border-radius: 12px; line-height: 1.9; }
+@media (max-width:760px) {
+  .member-desk .member-search { grid-template-columns: minmax(0,1fr) auto auto; }
+  .member-search label { grid-column: 1 / -1; }
+  .member-desk .member-search select { padding-inline: 5px; font-size: 13px; }
+}

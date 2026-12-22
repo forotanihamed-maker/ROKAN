@@ -1,0 +1,727 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ROKAN v1 · accounts, moderation, staff, fitness, sample lessons and private files",
+    "version": "1.6.0",
+    "description": "File access requires HTTPS and server-verified identity. The loopback test adapter is staging-only."
+  },
+  "paths": {
+    "/api/v1/me/privacy/": {"get":{"operationId":"readPrivacy","summary":"Read own media permissions and retention","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"responses":{"200":{"description":"Read own media permissions and retention","content":{"application/json":{"schema":{"$ref":"#/components/schemas/PrivacyResult"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}},
+    "/api/v1/me/privacy/save/": {"post":{"operationId":"savePrivacy","summary":"Record one explicit media decision at the current revision","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/PrivacyWrite"}}}},"responses":{"200":{"description":"Record one explicit media decision at the current revision","content":{"application/json":{"schema":{"$ref":"#/components/schemas/PrivacyResult"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"409":{"description":"Already decided, stale revision, or conflicting replay","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}},
+    "/api/v1/me/deletion/challenge/": {"post":{"operationId":"challengeDeletion","summary":"Send a deletion-only code bound to this live session","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/EmptyRequest"}}}},"responses":{"202":{"description":"Send a deletion-only code bound to this live session","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChallengeReceipt"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"429":{"$ref":"#/components/responses/Throttled"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}},
+    "/api/v1/me/deletion/confirm/": {"post":{"operationId":"confirmDeletion","summary":"Close this account, invalidate sessions and queue physical cleanup","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/DeletionConfirm"}}}},"responses":{"200":{"description":"Close this account, invalidate sessions and queue physical cleanup","content":{"application/json":{"schema":{"$ref":"#/components/schemas/DeletionReceipt"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"429":{"$ref":"#/components/responses/Throttled"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}},
+    "/api/v1/me/settings/": {
+      "get": {"operationId":"ownSettings","summary":"Read own privacy choices and public reporting code","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"responses":{"200":{"description":"Read own privacy choices and public reporting code","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SettingsResult"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/me/settings/save/": {
+      "post": {"operationId":"saveSettings","summary":"Save display name, invitation and notification choices at the current revision","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/SettingsWrite"}}}},"responses":{"200":{"description":"Save display name, invitation and notification choices at the current revision","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SettingsResult"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"409":{"description":"Already decided, stale revision, or conflicting replay","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/me/reports/": {
+      "get": {"operationId":"listOwnReports","summary":"Last twenty submissions without internal reasons or private identifiers","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"responses":{"200":{"description":"Last twenty submissions without internal reasons or private identifiers","content":{"application/json":{"schema":{"$ref":"#/components/schemas/OwnReports"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/me/reports/create/": {
+      "post": {"operationId":"submitReport","summary":"Submit a report for another athlete using their public code","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}},{"in":"header","name":"Idempotency-Key","required":true,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ReportWrite"}}}},"responses":{"200":{"description":"Submit a report for another athlete using their public code","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ReportReceipt"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"409":{"description":"Already decided, stale revision, or conflicting replay","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"429":{"$ref":"#/components/responses/Throttled"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/admin/accounts/": {
+      "post": {"operationId":"searchAthletes","summary":"Search and filter accounts with masked phone numbers","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/AccountSearch"}}}},"responses":{"200":{"description":"Search and filter accounts with masked phone numbers","content":{"application/json":{"schema":{"$ref":"#/components/schemas/AccountPage"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/admin/accounts/{account_id}/": {
+      "get": {"operationId":"getAthlete","summary":"Limited session and status history for one athlete","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}},{"in":"path","name":"account_id","required":true,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"responses":{"200":{"description":"Limited session and status history for one athlete","content":{"application/json":{"schema":{"$ref":"#/components/schemas/AthleteDetail"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"404":{"description":"Record not available","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/admin/accounts/{account_id}/status/": {
+      "post": {"operationId":"changeAthleteStatus","summary":"Suspend or reactivate with revocation and an audit receipt","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}},{"in":"path","name":"account_id","required":true,"schema":{"$ref":"#/components/schemas/Id"}},{"in":"header","name":"Idempotency-Key","required":true,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/StatusChange"}}}},"responses":{"200":{"description":"Suspend or reactivate with revocation and an audit receipt","content":{"application/json":{"schema":{"$ref":"#/components/schemas/MemberDecision"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"404":{"description":"Record not available","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"409":{"description":"Already decided, stale revision, or conflicting replay","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/admin/reports/": {
+      "post": {"operationId":"searchReports","summary":"Filter reports for authorized staff","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ReportSearch"}}}},"responses":{"200":{"description":"Filter reports for authorized staff","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ReportQueue"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/admin/reports/{report_id}/resolve/": {
+      "post": {"operationId":"resolveReport","summary":"Make one final decision without an automatic suspension","parameters":[{"in":"header","name":"X-Request-ID","required":false,"schema":{"$ref":"#/components/schemas/Id"}},{"in":"path","name":"report_id","required":true,"schema":{"$ref":"#/components/schemas/Id"}},{"in":"header","name":"Idempotency-Key","required":true,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ReportDecision"}}}},"responses":{"200":{"description":"Make one final decision without an automatic suspension","content":{"application/json":{"schema":{"$ref":"#/components/schemas/MemberDecision"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Not permitted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"404":{"description":"Record not available","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"409":{"description":"Already decided, stale revision, or conflicting replay","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/staff/challenges/": {
+      "post": {"operationId":"issueStaffChallenge","summary":"Verify staff password and deliver a separate one-time code","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffPassword"}}}},"responses":{"202":{"description":"Verify staff password and deliver a separate one-time code","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChallengeReceipt"}}}},"400":{"description":"Invalid input","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"403":{"description":"Role, resource or transport denied","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"429":{"$ref":"#/components/responses/Throttled"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/staff/verify/": {
+      "post": {"operationId":"verifyStaffCode","summary":"Consume the staff code and issue an independent half-hour session","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffVerify"}}}},"responses":{"200":{"description":"Consume the staff code and issue an independent half-hour session","content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffLogin"}}}},"400":{"description":"Invalid input","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"403":{"description":"Role, resource or transport denied","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"429":{"$ref":"#/components/responses/Throttled"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/staff/me/": {
+      "get": {"operationId":"staffSelf","summary":"Read current staff grants","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"responses":{"200":{"description":"Read current staff grants","content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffSelf"}}}},"400":{"description":"Invalid input","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Role, resource or transport denied","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/staff/logout/": {
+      "post": {"operationId":"staffLogout","summary":"Revoke the current staff session","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/EmptyRequest"}}}},"responses":{"200":{"description":"Revoke the current staff session","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Revocation"}}}},"400":{"description":"Invalid input","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Role, resource or transport denied","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/staff/directory/": {
+      "post": {"operationId":"staffDirectory","summary":"List staff identities visible to the system operator","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffFilter"}}}},"responses":{"200":{"description":"List staff identities visible to the system operator","content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffDirectory"}}}},"400":{"description":"Invalid input","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Role, resource or transport denied","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/staff/access/{member_id}/": {
+      "post": {"operationId":"changeStaffGrant","summary":"Change access or revoke sessions atomically. Reuse Idempotency-Key only for an identical retry.","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}},{"in":"header","name":"Idempotency-Key","required":true,"schema":{"$ref":"#/components/schemas/Id"}},{"in":"path","name":"member_id","required":true,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffChange"}}}},"responses":{"200":{"description":"Change access or revoke sessions atomically. Reuse Idempotency-Key only for an identical retry.","content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffReceipt"}}}},"400":{"description":"Invalid input","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Role, resource or transport denied","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"409":{"description":"Stale revision or inconsistent request ID","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/staff/audit/": {
+      "post": {"operationId":"staffHistory","summary":"Read and filter immutable history","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffFilter"}}}},"responses":{"200":{"description":"Read and filter immutable history","content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffAudit"}}}},"400":{"description":"Invalid input","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Role, resource or transport denied","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/staff/lessons/": {
+      "get": {"operationId":"staffLessons","summary":"Read sample lessons within the staff scope","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"responses":{"200":{"description":"Read sample lessons within the staff scope","content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffLessons"}}}},"400":{"description":"Invalid input","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Role, resource or transport denied","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/staff/lessons/{lesson_id}/": {
+      "get": {"operationId":"staffLesson","summary":"Read a single scoped sample","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}},{"in":"path","name":"lesson_id","required":true,"schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"StaffBearer":[]}],"responses":{"200":{"description":"Read a single scoped sample","content":{"application/json":{"schema":{"$ref":"#/components/schemas/StaffLesson"}}}},"400":{"description":"Invalid input","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"description":"Role, resource or transport denied","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"404":{"description":"Unavailable or outside allowed scope","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/me/fitness/": {
+      "get": {"operationId":"getOwnFitness","summary":"Read own fitness profile or revision zero when empty","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"responses":{"200":{"description":"Current profile","content":{"application/json":{"schema":{"$ref":"#/components/schemas/FitnessResult"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"$ref":"#/components/responses/LocalOnly"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}}
+    },
+    "/api/v1/me/fitness/save/": {
+      "post": {"operationId":"saveOwnFitness","summary":"Replace own profile at the last observed revision","parameters":[{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],"security":[{"SessionBearer":[]}],"responses":{"200":{"description":"Current profile","content":{"application/json":{"schema":{"$ref":"#/components/schemas/FitnessResult"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"$ref":"#/components/responses/LocalOnly"},"409":{"description":"Stale revision. Reload before resubmitting.","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},"503":{"$ref":"#/components/responses/AuthUnavailable"}},"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/FitnessWrite"}}}}}
+    },
+    "/api/v1/auth/challenges/": {
+      "post": {
+        "operationId": "issueChallenge",
+        "summary": "Request one code for the specified purpose",
+        "parameters": [{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChallengeRequest"}}}},
+        "responses": {"202":{"description":"Request one code for the specified purpose","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChallengeReceipt"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"403":{"$ref":"#/components/responses/LocalOnly"},"429":{"$ref":"#/components/responses/Throttled"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}
+      }
+    },
+    "/api/v1/auth/verify/": {
+      "post": {
+        "operationId": "verifyCode",
+        "summary": "Consume the code once and issue one bearer token",
+        "parameters": [{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/VerifyRequest"}}}},
+        "responses": {"200":{"description":"Consume the code once and issue one bearer token","content":{"application/json":{"schema":{"$ref":"#/components/schemas/LoginResult"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"403":{"$ref":"#/components/responses/LocalOnly"},"429":{"$ref":"#/components/responses/Throttled"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}
+      }
+    },
+    "/api/v1/me/": {
+      "get": {
+        "operationId": "readSelf",
+        "summary": "Read the authenticated account",
+        "parameters": [{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],
+        "security": [{"SessionBearer":[]}],
+        "responses": {"200":{"description":"Read the authenticated account","content":{"application/json":{"schema":{"$ref":"#/components/schemas/MyAccount"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"$ref":"#/components/responses/LocalOnly"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}
+      }
+    },
+    "/api/v1/auth/sessions/": {
+      "get": {
+        "operationId": "listOwnSessions",
+        "summary": "Read the current account's active sessions",
+        "parameters": [{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],
+        "security": [{"SessionBearer":[]}],
+        "responses": {"200":{"description":"Read the current account's active sessions","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionList"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"$ref":"#/components/responses/LocalOnly"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}
+      }
+    },
+    "/api/v1/auth/sessions/{session_id}/revoke/": {
+      "post": {
+        "operationId": "revokeSession",
+        "summary": "Revoke a session belonging to this account",
+        "parameters": [{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}},{"in":"path","name":"session_id","required":true,"schema":{"$ref":"#/components/schemas/Id"}}],
+        "security": [{"SessionBearer":[]}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/EmptyRequest"}}}},
+        "responses": {"200":{"description":"Revoke a session belonging to this account","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Revocation"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"$ref":"#/components/responses/LocalOnly"},"404":{"$ref":"#/components/responses/MissingSession"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}
+      }
+    },
+    "/api/v1/auth/logout/": {
+      "post": {
+        "operationId": "logout",
+        "summary": "Revoke the calling session",
+        "parameters": [{"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}}],
+        "security": [{"SessionBearer":[]}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/EmptyRequest"}}}},
+        "responses": {"200":{"description":"Revoke the calling session","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Revocation"}}}},"400":{"$ref":"#/components/responses/InvalidAuthRequest"},"401":{"$ref":"#/components/responses/InvalidSession"},"403":{"$ref":"#/components/responses/LocalOnly"},"503":{"$ref":"#/components/responses/AuthUnavailable"}}
+      }
+    },
+    "/api/v1/samples/lessons/": {
+      "parameters": [
+        {"in":"header","name":"X-Request-ID","schema":{"$ref":"#/components/schemas/Id"}},
+        {"in":"query","name":"limit","schema":{"type":"integer","minimum":1,"maximum":50,"default":20}},
+        {"in":"query","name":"cursor","schema":{"type":"string","minLength":1,"maxLength":128}}
+      ],
+      "get": {
+        "operationId": "sampleLessons",
+        "responses": {
+          "200": {
+            "description": "Synthetic lesson page",
+            "headers": {
+              "X-Request-ID": {"required":true,"schema":{"$ref":"#/components/schemas/Id"}},
+              "Cache-Control": {"required":true,"schema":{"type":"string","pattern":"no-store"}}
+            },
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/LessonPage"}}}
+          },
+          "400": {
+            "description": "Invalid query or request ID",
+            "headers": {
+              "X-Request-ID": {"required":true,"schema":{"$ref":"#/components/schemas/Id"}},
+              "Cache-Control": {"required":true,"schema":{"type":"string","pattern":"no-store"}}
+            },
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}
+          }
+        }
+      },
+      "head": {
+        "operationId": "sampleLessonsHeaders",
+        "responses": {
+          "200": {
+            "description": "Headers only",
+            "headers": {
+              "X-Request-ID": {"required":true,"schema":{"$ref":"#/components/schemas/Id"}},
+              "Cache-Control": {"required":true,"schema":{"type":"string","pattern":"no-store"}}
+            }
+          },
+          "400": {
+            "description": "Invalid request headers or query",
+            "headers": {
+              "X-Request-ID": {"required":true,"schema":{"$ref":"#/components/schemas/Id"}},
+              "Cache-Control": {"required":true,"schema":{"type":"string","pattern":"no-store"}}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}/link/": {
+      "parameters": [{"$ref":"#/components/parameters/FileId"}],
+      "get": {
+        "operationId": "issuePrivateFileLink",
+        "security": [{"SessionBearer":[]},{"StagingActor":[]}],
+        "responses": {
+          "200": {
+            "description": "Short-lived relative link, private and not cacheable",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/PrivateLink"}}}
+          },
+          "404": {"$ref":"#/components/responses/Unavailable"}
+        }
+      }
+    },
+    "/api/v1/files/{file_id}/content/": {
+      "parameters": [
+        {"$ref":"#/components/parameters/FileId"},
+        {"in":"query","name":"token","required":true,"schema":{"type":"string","maxLength":512}}
+      ],
+      "get": {
+        "operationId": "downloadPrivateFile",
+        "security": [{"SessionBearer":[]},{"StagingActor":[]}],
+        "responses": {
+          "200": {
+            "description": "Attachment for the current authorized owner only",
+            "content": {"application/octet-stream":{"schema":{"type":"string","format":"binary"}}}
+          },
+          "404": {"$ref":"#/components/responses/Unavailable"}
+        }
+      }
+    }
+  },
+  "x-room-channel": {
+    "path": "/ws/v1/rooms/{room_id}/",
+    "status": "contract-only",
+    "client": {"$ref":"#/components/schemas/RoomCommand"},
+    "server": {"$ref":"#/components/schemas/RoomEvent"}
+  },
+  "components": {
+    "securitySchemes": {
+      "StaffBearer": {"type":"http","scheme":"bearer","description":"Separate staff-only session after password and OTP verification."},
+      "SessionBearer": {"type":"http","scheme":"bearer","description":"Opaque token issued by auth/verify. The local simulator is loopback-only."},
+      "StagingActor": {"type":"http","scheme":"bearer","description":"Loopback test identity only. Not a real user session."}
+    },
+    "parameters": {
+      "FileId": {"in":"path","name":"file_id","required":true,"schema":{"$ref":"#/components/schemas/Id"}}
+    },
+    "responses": {
+      "InvalidAuthRequest": {
+        "description": "Invalid request or verification code",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}
+      },
+      "InvalidSession": {
+        "description": "Missing, expired, suspended or revoked session",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}
+      },
+      "LocalOnly": {
+        "description": "Transport or address not allowed",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}
+      },
+      "MissingSession": {
+        "description": "Unknown or foreign session",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}
+      },
+      "Throttled": {
+        "description": "Too many attempts",
+        "headers": {"Retry-After":{"required":true,"schema":{"type":"integer","minimum":1}}},
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}
+      },
+      "AuthUnavailable": {
+        "description": "Temporary authentication failure or unconfigured delivery",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}
+      },
+      "Unavailable": {
+        "description":"Unknown file, missing grant, expired or invalid link",
+        "content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}
+      }
+    },
+    "schemas": {
+      "PrivacyResult": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["revision","policy","choices","recorded_at","retention_hours"],"properties":{"revision":{"type":"integer","minimum":0},"policy":{"const":1},"choices":{"type":"object","additionalProperties":false,"required":["camera","storage","upload","reuse"],"properties":{"camera":{"type":"boolean"},"storage":{"type":"boolean"},"upload":{"type":"boolean"},"reuse":{"type":"boolean"}}},"recorded_at":{"type":["string","null"],"format":"date-time"},"retention_hours":{"const":24}}}}},
+      "PrivacyWrite": {"type":"object","additionalProperties":false,"required":["revision","policy","choice","enabled"],"properties":{"revision":{"type":"integer","minimum":0},"policy":{"const":1},"choice":{"enum":["camera","storage","upload","reuse"]},"enabled":{"type":"boolean"}}},
+      "DeletionConfirm": {"type":"object","additionalProperties":false,"required":["challenge_id","code","confirm"],"properties":{"challenge_id":{"$ref":"#/components/schemas/Id"},"code":{"type":"string","pattern":"^[0-9۰-۹٠-٩]{6}$"},"confirm":{"const":true}}},
+      "DeletionReceipt": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["id","closed_at","pending_files"],"properties":{"id":{"$ref":"#/components/schemas/Id"},"closed_at":{"$ref":"#/components/schemas/Instant"},"pending_files":{"type":["integer","null"],"minimum":0}}}}},
+      "PreferenceOptions": {"type":"object","additionalProperties":false,"required":["show_name","allow_invites","motivation","training","challenges","results"],"properties":{"show_name":{"type":"boolean"},"allow_invites":{"type":"boolean"},"motivation":{"type":"boolean"},"training":{"type":"boolean"},"challenges":{"type":"boolean"},"results":{"type":"boolean"}}},
+      "SettingsWrite": {"type":"object","additionalProperties":false,"required":["revision","display_name","options"],"properties":{"revision":{"type":"integer","minimum":0,"maximum":2147483647},"display_name":{"type":"string","minLength":2,"maxLength":60},"options":{"$ref":"#/components/schemas/PreferenceOptions"}}},
+      "SettingsResult": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["revision","display_name","options","public_code"],"properties":{"revision":{"type":"integer","minimum":0,"maximum":2147483647},"display_name":{"type":"string","minLength":2,"maxLength":60},"options":{"$ref":"#/components/schemas/PreferenceOptions"},"public_code":{"$ref":"#/components/schemas/Id"}}}}},
+      "ReportWrite": {"type":"object","additionalProperties":false,"required":["public_code","category","description"],"properties":{"public_code":{"$ref":"#/components/schemas/Id"},"category":{"enum":["abuse","cheating","spam","other"]},"description":{"type":"string","minLength":5,"maxLength":500}}},
+      "ReportReceipt": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["id"],"properties":{"id":{"$ref":"#/components/schemas/Id"}}}}},
+      "OwnReports": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["items"],"properties":{"items":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","status","created_at","category","name"],"properties":{"id":{"$ref":"#/components/schemas/Id"},"status":{"enum":["open","confirmed","dismissed"]},"created_at":{"$ref":"#/components/schemas/Instant"},"category":{"enum":["abuse","cheating","spam","other"]},"name":{"anyOf":[{"type":"string"},{"type":"null"}]}}},"maxItems":20}}}}},
+      "AccountSearch": {"type":"object","additionalProperties":false,"required":["page","query","status"],"properties":{"page":{"type":"integer","minimum":1,"maximum":10000},"query":{"type":"string","maxLength":80},"status":{"enum":["all","active","suspended","closed"]}}},
+      "AdminAthlete": {"type":"object","additionalProperties":false,"required":["id","public_code","display_name","phone_suffix","status","revision","created_at"],"properties":{"id":{"$ref":"#/components/schemas/Id"},"public_code":{"$ref":"#/components/schemas/Id"},"display_name":{"type":"string"},"phone_suffix":{"type":["string","null"],"pattern":"^[0-9]{4}$"},"status":{"enum":["active","suspended","closed"]},"revision":{"$ref":"#/components/schemas/Positive"},"created_at":{"$ref":"#/components/schemas/Instant"}}},
+      "AccountPage": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["items","page","has_more"],"properties":{"items":{"type":"array","items":{"$ref":"#/components/schemas/AdminAthlete"},"maxItems":15},"page":{"type":"integer","minimum":1,"maximum":10000},"has_more":{"type":"boolean"}}}}},
+      "AthleteDetail": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["id","public_code","display_name","phone_suffix","status","revision","created_at","reports","sessions","history","deletion"],"properties":{"id":{"$ref":"#/components/schemas/Id"},"public_code":{"$ref":"#/components/schemas/Id"},"display_name":{"type":"string"},"phone_suffix":{"type":["string","null"],"pattern":"^[0-9]{4}$"},"status":{"enum":["active","suspended","closed"]},"revision":{"$ref":"#/components/schemas/Positive"},"created_at":{"$ref":"#/components/schemas/Instant"},"reports":{"type":"object","additionalProperties":false,"required":["total","pending"],"properties":{"total":{"$ref":"#/components/schemas/Count"},"pending":{"$ref":"#/components/schemas/Count"}}},"sessions":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["client","created_at","active"],"properties":{"client":{"enum":["web","android"]},"created_at":{"$ref":"#/components/schemas/Instant"},"active":{"type":"boolean"}}},"maxItems":10},"history":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["at","status","request_id","reason"],"properties":{"at":{"$ref":"#/components/schemas/Instant"},"status":{"enum":["active","suspended","closed"]},"request_id":{"$ref":"#/components/schemas/Id"},"reason":{"anyOf":[{"type":"string"},{"type":"null"}]}}},"maxItems":10},"deletion":{"oneOf":[{"type":"object","additionalProperties":false,"required":["id","closed_at","pending_files"],"properties":{"id":{"$ref":"#/components/schemas/Id"},"closed_at":{"$ref":"#/components/schemas/Instant"},"pending_files":{"type":"integer","minimum":0}}},{"type":"null"}]}}}}},
+      "ReportSearch": {"type":"object","additionalProperties":false,"required":["page","query","status"],"properties":{"page":{"type":"integer","minimum":1,"maximum":10000},"query":{"type":"string","maxLength":80},"status":{"enum":["all","open","confirmed","dismissed"]}}},
+      "ReportQueue": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["items","page","has_more"],"properties":{"items":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","status","created_at","category","description","subject","reason","resolved_at"],"properties":{"id":{"$ref":"#/components/schemas/Id"},"status":{"enum":["open","confirmed","dismissed"]},"created_at":{"$ref":"#/components/schemas/Instant"},"category":{"enum":["abuse","cheating","spam","other"]},"description":{"type":"string"},"subject":{"$ref":"#/components/schemas/AdminAthlete"},"reason":{"type":"string"},"resolved_at":{"anyOf":[{"$ref":"#/components/schemas/Instant"},{"type":"null"}]}}},"maxItems":15},"page":{"type":"integer","minimum":1,"maximum":10000},"has_more":{"type":"boolean"}}}}},
+      "StatusChange": {"type":"object","additionalProperties":false,"required":["status","reason","revision"],"properties":{"status":{"enum":["active","suspended"]},"reason":{"type":"string","minLength":3,"maxLength":180},"revision":{"$ref":"#/components/schemas/Positive"}}},
+      "ReportDecision": {"type":"object","additionalProperties":false,"required":["status","reason"],"properties":{"status":{"enum":["confirmed","dismissed"]},"reason":{"type":"string","minLength":3,"maxLength":180}}},
+      "MemberDecision": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["status","request_id"],"properties":{"status":{"enum":["active","suspended","confirmed","dismissed"]},"request_id":{"$ref":"#/components/schemas/Id"}}}}},
+      "StaffMember": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id","display_name","role","scope","revision"],
+        "properties": {"id":{"$ref":"#/components/schemas/Id"},"display_name":{"type":"string"},"role":{"enum":["system","coach","editor","support","competition","shop","finance","disabled"]},"scope":{"enum":["all","boxing","mma","bodybuilding"]},"revision":{"$ref":"#/components/schemas/Positive"}}
+      },
+      "StaffGrant": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role","scope","revision"],
+        "properties": {"role":{"enum":["system","coach","editor","support","competition","shop","finance","disabled"]},"scope":{"enum":["all","boxing","mma","bodybuilding"]},"revision":{"$ref":"#/components/schemas/Positive"}}
+      },
+      "StaffPassword": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phone","password"],
+        "properties": {"phone":{"type":"string","maxLength":24,"description":"Iranian mobile, 09…, +989… or 00989… with ASCII, Persian or Arabic digits. Local delivery is restricted to 09000000000 through 09000000099."},"password":{"type":"string","minLength":1,"maxLength":128,"writeOnly":true}}
+      },
+      "StaffVerify": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phone","code","challenge_id"],
+        "properties": {"phone":{"type":"string","maxLength":24,"description":"Iranian mobile, 09…, +989… or 00989… with ASCII, Persian or Arabic digits. Local delivery is restricted to 09000000000 through 09000000099."},"code":{"type":"string","pattern":"^[0-9۰-۹٠-٩]{6}$"},"challenge_id":{"$ref":"#/components/schemas/Id"}}
+      },
+      "StaffLogin": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["member","permissions","expires_at","access_token"],"properties":{"member":{"$ref":"#/components/schemas/StaffMember"},"permissions":{"type":"array","items":{"type":"string"},"uniqueItems":true},"expires_at":{"$ref":"#/components/schemas/Instant"},"access_token":{"type":"string","pattern":"^[a-zA-Z0-9_-]{43}$"}}}}
+      },
+      "StaffSelf": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["member","permissions","expires_at"],"properties":{"member":{"$ref":"#/components/schemas/StaffMember"},"permissions":{"type":"array","items":{"type":"string"},"uniqueItems":true},"expires_at":{"$ref":"#/components/schemas/Instant"}}}}
+      },
+      "StaffFilter": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page","query"],
+        "properties": {"page":{"type":"integer","minimum":1,"maximum":10000},"query":{"type":"string","maxLength":80}}
+      },
+      "StaffDirectory": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["items","page","has_more"],"properties":{"items":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","display_name","role","scope","revision","editable","has_session"],"properties":{"id":{"$ref":"#/components/schemas/Id"},"display_name":{"type":"string"},"role":{"enum":["system","coach","editor","support","competition","shop","finance","disabled"]},"scope":{"enum":["all","boxing","mma","bodybuilding"]},"revision":{"$ref":"#/components/schemas/Positive"},"editable":{"type":"boolean"},"has_session":{"type":"boolean"}}},"maxItems":15},"page":{"type":"integer","minimum":1,"maximum":10000},"has_more":{"type":"boolean"}}}}
+      },
+      "StaffChange": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role","scope","revision","action","reason"],
+        "properties": {"role":{"enum":["coach","editor","support","competition","shop","finance","disabled"]},"scope":{"enum":["all","boxing","mma","bodybuilding"]},"revision":{"$ref":"#/components/schemas/Positive"},"action":{"enum":["change","revoke"]},"reason":{"type":"string","minLength":3,"maxLength":180}}
+      },
+      "StaffReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["request_id","target_id","event_id","grant"],"properties":{"request_id":{"$ref":"#/components/schemas/Id"},"target_id":{"$ref":"#/components/schemas/Id"},"event_id":{"$ref":"#/components/schemas/Id"},"grant":{"$ref":"#/components/schemas/StaffGrant"}}}}
+      },
+      "StaffAudit": {"type":"object","additionalProperties":false,"required":["api_version","request_id","server_time","data"],"properties":{"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["items","page","has_more"],"properties":{"items":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","actor_id","actor_name","occurred_at","target_id","target_type","request_id","action","reason","before","after"],"properties":{"id":{"$ref":"#/components/schemas/Id"},"actor_id":{"anyOf":[{"$ref":"#/components/schemas/Id"},{"type":"null"}]},"actor_name":{"anyOf":[{"type":"string"},{"type":"null"}]},"occurred_at":{"$ref":"#/components/schemas/Instant"},"target_id":{"$ref":"#/components/schemas/Id"},"target_type":{"type":"string"},"request_id":{"$ref":"#/components/schemas/Id"},"action":{"type":"string"},"reason":{"type":"string"},"before":{"anyOf":[{"oneOf":[{"$ref":"#/components/schemas/StaffGrant"},{"type":"object","additionalProperties":false,"required":["active"],"properties":{"active":{"type":"boolean"}}},{"type":"object","additionalProperties":false,"required":["status","revision"],"properties":{"status":{"enum":["active","suspended","closed"]},"revision":{"$ref":"#/components/schemas/Positive"}}},{"type":"object","additionalProperties":false,"required":["status"],"properties":{"status":{"enum":["open","confirmed","dismissed"]}}}]},{"type":"null"}]},"after":{"anyOf":[{"oneOf":[{"$ref":"#/components/schemas/StaffGrant"},{"type":"object","additionalProperties":false,"required":["active"],"properties":{"active":{"type":"boolean"}}},{"type":"object","additionalProperties":false,"required":["status","revision"],"properties":{"status":{"enum":["active","suspended","closed"]},"revision":{"$ref":"#/components/schemas/Positive"}}},{"type":"object","additionalProperties":false,"required":["status"],"properties":{"status":{"enum":["open","confirmed","dismissed"]}}}]},{"type":"null"}]}}},"maxItems":15},"page":{"type":"integer","minimum":1,"maximum":10000},"has_more":{"type":"boolean"}}}}},
+      "StaffLessons": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"array","items":{"$ref":"#/components/schemas/LessonVersion"}}}
+      },
+      "StaffLesson": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"$ref":"#/components/schemas/LessonVersion"}}
+      },
+      "FitnessProfile": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["age","height_cm","weight_kg","experience_months","goal","level","location","days","equipment"],
+        "properties": {"age":{"type":"integer","minimum":1,"maximum":120},"height_cm":{"type":"integer","minimum":50,"maximum":250},"weight_kg":{"type":"string","pattern":"^[0-9]{1,3}(\\.[0-9])?$","description":"10–400 kilograms. Output has one decimal place."},"experience_months":{"type":"integer","minimum":0,"maximum":1440,"description":"At most twelve times age."},"goal":{"type":"string","enum":["fitness","strength","lose","gain","maintain"]},"level":{"type":"string","enum":["beginner","intermediate","advanced"]},"location":{"type":"string","enum":["home","gym","outside","mixed"]},"days":{"type":"array","items":{"type":"string","enum":["sat","sun","mon","tue","wed","thu","fri"]},"minItems":1,"maxItems":7,"uniqueItems":true},"equipment":{"type":"array","items":{"type":"string","enum":["dumbbell","barbell","machine","band","pull_up","bag","gloves"]},"minItems":0,"maxItems":7,"uniqueItems":true}}
+      },
+      "FitnessWrite": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["revision","profile","photo"],
+        "properties": {"revision":{"type":"integer","minimum":0,"maximum":2147483646},"profile":{"$ref":"#/components/schemas/FitnessProfile"},"photo":{"description":"keep preserves the previous image. null removes it. Otherwise supply 160×160 RGBA pixels encoded in base64.","oneOf":[{"const":"keep"},{"type":"null"},{"type":"string","contentEncoding":"base64","minLength":136536,"maxLength":136536}]}}
+      },
+      "FitnessResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["revision","profile","photo_png"],"properties":{"revision":{"type":"integer","minimum":0,"maximum":2147483647},"profile":{"oneOf":[{"$ref":"#/components/schemas/FitnessProfile"},{"type":"null"}]},"photo_png":{"type":["string","null"],"contentEncoding":"base64","contentMediaType":"image/png"}}}}
+      },
+      "ChallengeRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phone","purpose"],
+        "properties": {"phone":{"type":"string","maxLength":24,"description":"Iranian mobile, 09…, +989… or 00989… with ASCII, Persian or Arabic digits. Local delivery is restricted to 09000000000 through 09000000099."},"purpose":{"enum":["register","login","recovery"]}}
+      },
+      "VerifyRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phone","challenge_id","code","client"],
+        "properties": {"phone":{"type":"string","maxLength":24,"description":"Iranian mobile, 09…, +989… or 00989… with ASCII, Persian or Arabic digits. Local delivery is restricted to 09000000000 through 09000000099."},"challenge_id":{"$ref":"#/components/schemas/Id"},"code":{"type":"string","pattern":"^[0-9۰-۹٠-٩]{6}$"},"client":{"enum":["android","web"]}}
+      },
+      "EmptyRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "AuthSession": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id","client","current","created_at","expires_at"],
+        "properties": {"id":{"$ref":"#/components/schemas/Id"},"client":{"enum":["android","web"]},"current":{"type":"boolean"},"created_at":{"$ref":"#/components/schemas/Instant"},"expires_at":{"$ref":"#/components/schemas/Instant"}}
+      },
+      "ChallengeReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["challenge_id","expires_at","resend_after"],"properties":{"challenge_id":{"$ref":"#/components/schemas/Id"},"expires_at":{"$ref":"#/components/schemas/Instant"},"resend_after":{"const":60}}}}
+      },
+      "LoginResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["access_token","token_type","account","session"],"properties":{"access_token":{"type":"string","pattern":"^[a-zA-Z0-9_-]{43}$"},"token_type":{"const":"Bearer"},"account":{"$ref":"#/components/schemas/Account"},"session":{"$ref":"#/components/schemas/AuthSession"}}}}
+      },
+      "MyAccount": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"$ref":"#/components/schemas/Account"}}
+      },
+      "SessionList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data","page"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"array","maxItems":10,"items":{"$ref":"#/components/schemas/AuthSession"}},"page":{"type":"object","additionalProperties":false,"required":["limit","next_cursor"],"properties":{"limit":{"const":10},"next_cursor":{"type":"null"}}}}
+      },
+      "Revocation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_version","request_id","server_time","data"],
+        "properties": {"api_version":{"const":1},"request_id":{"$ref":"#/components/schemas/Id"},"server_time":{"$ref":"#/components/schemas/Instant"},"data":{"type":"object","additionalProperties":false,"required":["revoked"],"properties":{"revoked":{"const":true}}}}
+      },
+      "PrivateLink": {
+        "type":"object",
+        "required":["api_version","request_id","server_time","data"],
+        "properties":{
+          "api_version":{"const":1},
+          "request_id":{"$ref":"#/components/schemas/Id"},
+          "server_time":{"$ref":"#/components/schemas/Instant"},
+          "data":{
+            "type":"object",
+            "required":["url","expires_in"],
+            "properties":{
+              "url":{"type":"string","pattern":"^/api/v1/files/"},
+              "expires_in":{"type":"integer","minimum":1,"maximum":300}
+            }
+          }
+        }
+      },
+      "Id": {"type":"string","format":"uuid","pattern":"^[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}$"},
+      "Instant": {"type":"string","format":"date-time","pattern":"Z$"},
+      "Count": {"type":"integer","minimum":0,"maximum":9007199254740991},
+      "Positive": {"type":"integer","minimum":1,"maximum":9007199254740991},
+      "Account": {
+        "type": "object",
+        "required": ["id","display_name","status"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "display_name": {"type":"string","minLength":1},
+          "status": {"type":"string","enum":["active","suspended","closed"]}
+        }
+      },
+      "Movement": {
+        "type": "object",
+        "required": ["id","code","title"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "code": {"type":"string","pattern":"^[a-z][a-z0-9_]{0,63}$"},
+          "title": {"type":"string","minLength":1}
+        }
+      },
+      "LessonVersion": {
+        "type": "object",
+        "required": ["id","lesson_id","version","sport","title","movement"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "lesson_id": {"$ref":"#/components/schemas/Id"},
+          "version": {"$ref":"#/components/schemas/Positive"},
+          "sport": {"type":"string","enum":["bodybuilding","boxing","mma"]},
+          "title": {"type":"string","minLength":1},
+          "movement": {"$ref":"#/components/schemas/Movement"}
+        }
+      },
+      "TrainingSet": {
+        "type": "object",
+        "required": ["movement_id","reps"],
+        "properties": {"movement_id":{"$ref":"#/components/schemas/Id"},"reps":{"$ref":"#/components/schemas/Count"}}
+      },
+      "TrainingSession": {
+        "type": "object",
+        "required": ["id","account_id","lesson_version_id","status","started_at","ended_at","active_seconds","sets"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "account_id": {"$ref":"#/components/schemas/Id"},
+          "lesson_version_id": {"$ref":"#/components/schemas/Id"},
+          "status": {"type":"string","enum":["in_progress","paused","completed","cancelled"]},
+          "started_at": {"$ref":"#/components/schemas/Instant"},
+          "ended_at": {"anyOf":[{"$ref":"#/components/schemas/Instant"},{"type":"null"}]},
+          "active_seconds": {"$ref":"#/components/schemas/Count"},
+          "sets": {"type":"array","items":{"$ref":"#/components/schemas/TrainingSet"},"minItems":0,"maxItems":100}
+        }
+      },
+      "Player": {
+        "type": "object",
+        "required": ["id","alias"],
+        "properties": {"id":{"$ref":"#/components/schemas/Id"},"alias":{"type":"string","minLength":1}}
+      },
+      "Room": {
+        "type": "object",
+        "required": ["id","movement_id","rule_version","unit","state","players"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "movement_id": {"$ref":"#/components/schemas/Id"},
+          "rule_version": {"$ref":"#/components/schemas/Positive"},
+          "unit": {"type":"string","enum":["rep","ms"]},
+          "state": {"type":"string","enum":["waiting","ready","live","finished","cancelled"]},
+          "players": {"type":"array","items":{"$ref":"#/components/schemas/Player"},"minItems":1,"maxItems":2}
+        }
+      },
+      "Score": {
+        "type": "object",
+        "required": ["player_id","value"],
+        "properties": {"player_id":{"$ref":"#/components/schemas/Id"},"value":{"$ref":"#/components/schemas/Count"}}
+      },
+      "Result": {
+        "type": "object",
+        "required": ["id","room_id","revision","status","scores","winner_player_id"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "room_id": {"$ref":"#/components/schemas/Id"},
+          "revision": {"$ref":"#/components/schemas/Positive"},
+          "status": {"type":"string","enum":["review","confirmed","void"]},
+          "scores": {"type":"array","items":{"$ref":"#/components/schemas/Score"},"minItems":2,"maxItems":2},
+          "winner_player_id": {"anyOf":[{"$ref":"#/components/schemas/Id"},{"type":"null"}]}
+        }
+      },
+      "MediaRight": {
+        "type": "object",
+        "required": ["id","asset_id","uses","expires_at"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "asset_id": {"$ref":"#/components/schemas/Id"},
+          "uses": {
+            "type": "array",
+            "items": {"type":"string","enum":["stream_android","stream_web","train","evaluate","dub","transfer"]},
+            "minItems": 1,
+            "maxItems": 6,
+            "uniqueItems": true
+          },
+          "expires_at": {"anyOf":[{"$ref":"#/components/schemas/Instant"},{"type":"null"}]}
+        }
+      },
+      "Entitlement": {
+        "type": "object",
+        "required": ["id","account_id","scope","resource_id","starts_at","expires_at","status"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "account_id": {"$ref":"#/components/schemas/Id"},
+          "scope": {"type":"string","enum":["plan","avatar_item","analysis_pack"]},
+          "resource_id": {"$ref":"#/components/schemas/Id"},
+          "starts_at": {"$ref":"#/components/schemas/Instant"},
+          "expires_at": {"anyOf":[{"$ref":"#/components/schemas/Instant"},{"type":"null"}]},
+          "status": {"type":"string","enum":["active","expired","revoked"]}
+        }
+      },
+      "LedgerEntry": {
+        "type": "object",
+        "required": ["id","account_id","payment_id","purpose","kind","amount","currency","reverses_id","posted_at"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "account_id": {"$ref":"#/components/schemas/Id"},
+          "payment_id": {"$ref":"#/components/schemas/Id"},
+          "purpose": {"type":"string","enum":["subscription","goods","avatar_item","analysis_pack"]},
+          "kind": {"type":"string","enum":["charge","refund"]},
+          "amount": {"$ref":"#/components/schemas/Positive"},
+          "currency": {"const":"IRR"},
+          "reverses_id": {"anyOf":[{"$ref":"#/components/schemas/Id"},{"type":"null"}]},
+          "posted_at": {"$ref":"#/components/schemas/Instant"}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["code","message"],
+        "properties": {"code":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"message":{"type":"string","minLength":1},"fields":{"type":"object","additionalProperties":{"type":"string"}}}
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["api_version","request_id","server_time","error"],
+        "properties": {
+          "api_version": {"const":1},
+          "request_id": {"$ref":"#/components/schemas/Id"},
+          "server_time": {"$ref":"#/components/schemas/Instant"},
+          "error": {"$ref":"#/components/schemas/Error"}
+        },
+        "not": {"required":["data"]}
+      },
+      "Page": {
+        "type": "object",
+        "required": ["limit","next_cursor"],
+        "properties": {
+          "limit": {"type":"integer","minimum":1,"maximum":50,"default":20},
+          "next_cursor": {"anyOf":[{"type":"string","minLength":1,"maxLength":128},{"type":"null"}]}
+        }
+      },
+      "LessonPage": {
+        "type": "object",
+        "required": ["api_version","request_id","server_time","data","page"],
+        "properties": {
+          "api_version": {"const":1},
+          "request_id": {"$ref":"#/components/schemas/Id"},
+          "server_time": {"$ref":"#/components/schemas/Instant"},
+          "data": {"type":"array","items":{"$ref":"#/components/schemas/LessonVersion"},"minItems":0,"maxItems":50},
+          "page": {"$ref":"#/components/schemas/Page"}
+        },
+        "not": {"required":["error"]}
+      },
+      "Resume": {
+        "type": "object",
+        "required": ["api_version","request_id","room_id","type","payload"],
+        "properties": {
+          "api_version": {"const":1},
+          "request_id": {"$ref":"#/components/schemas/Id"},
+          "room_id": {"$ref":"#/components/schemas/Id"},
+          "type": {"const":"room.resume"},
+          "payload": {
+            "type": "object",
+            "required": ["after_seq"],
+            "properties": {"after_seq":{"$ref":"#/components/schemas/Count"}},
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "Observation": {
+        "type": "object",
+        "required": ["api_version","request_id","room_id","type","payload"],
+        "properties": {
+          "api_version": {"const":1},
+          "request_id": {"$ref":"#/components/schemas/Id"},
+          "room_id": {"$ref":"#/components/schemas/Id"},
+          "type": {"const":"judge.observation"},
+          "payload": {
+            "type": "object",
+            "required": ["client_seq","player_id","rule_version","elapsed_ms","unit","delta"],
+            "properties": {
+              "client_seq": {"$ref":"#/components/schemas/Positive"},
+              "player_id": {"$ref":"#/components/schemas/Id"},
+              "rule_version": {"$ref":"#/components/schemas/Positive"},
+              "elapsed_ms": {"$ref":"#/components/schemas/Count"},
+              "unit": {"type":"string","enum":["rep","ms"]},
+              "delta": {"$ref":"#/components/schemas/Positive"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "RoomCommand": {"oneOf":[{"$ref":"#/components/schemas/Resume"},{"$ref":"#/components/schemas/Observation"}]},
+      "RoomState": {
+        "type": "object",
+        "required": ["id","movement_id","rule_version","unit","state","players","scores","ends_at"],
+        "properties": {
+          "id": {"$ref":"#/components/schemas/Id"},
+          "movement_id": {"$ref":"#/components/schemas/Id"},
+          "rule_version": {"$ref":"#/components/schemas/Positive"},
+          "unit": {"type":"string","enum":["rep","ms"]},
+          "state": {"type":"string","enum":["waiting","ready","live","finished","cancelled"]},
+          "players": {"type":"array","items":{"$ref":"#/components/schemas/Player"},"minItems":1,"maxItems":2},
+          "scores": {"type":"array","items":{"$ref":"#/components/schemas/Score"},"minItems":1,"maxItems":2},
+          "ends_at": {"anyOf":[{"$ref":"#/components/schemas/Instant"},{"type":"null"}]}
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "required": ["api_version","request_id","server_time","type","room_id","event_id","seq","payload"],
+        "properties": {
+          "api_version": {"const":1},
+          "request_id": {"$ref":"#/components/schemas/Id"},
+          "server_time": {"$ref":"#/components/schemas/Instant"},
+          "type": {"const":"room.snapshot"},
+          "room_id": {"$ref":"#/components/schemas/Id"},
+          "event_id": {"$ref":"#/components/schemas/Id"},
+          "seq": {"$ref":"#/components/schemas/Positive"},
+          "payload": {"$ref":"#/components/schemas/RoomState"}
+        }
+      },
+      "ScoreUpdated": {
+        "type": "object",
+        "required": ["api_version","request_id","server_time","type","room_id","event_id","seq","payload"],
+        "properties": {
+          "api_version": {"const":1},
+          "request_id": {"$ref":"#/components/schemas/Id"},
+          "server_time": {"$ref":"#/components/schemas/Instant"},
+          "type": {"const":"room.score"},
+          "room_id": {"$ref":"#/components/schemas/Id"},
+          "event_id": {"$ref":"#/components/schemas/Id"},
+          "seq": {"$ref":"#/components/schemas/Positive"},
+          "payload": {
+            "type": "object",
+            "required": ["scores"],
+            "properties": {"scores":{"type":"array","items":{"$ref":"#/components/schemas/Score"},"minItems":2,"maxItems":2}}
+          }
+        }
+      },
+      "RoomFinished": {
+        "type": "object",
+        "required": ["api_version","request_id","server_time","type","room_id","event_id","seq","payload"],
+        "properties": {
+          "api_version": {"const":1},
+          "request_id": {"$ref":"#/components/schemas/Id"},
+          "server_time": {"$ref":"#/components/schemas/Instant"},
+          "type": {"const":"room.finished"},
+          "room_id": {"$ref":"#/components/schemas/Id"},
+          "event_id": {"$ref":"#/components/schemas/Id"},
+          "seq": {"$ref":"#/components/schemas/Positive"},
+          "payload": {"$ref":"#/components/schemas/Result"}
+        }
+      },
+      "RoomError": {
+        "type": "object",
+        "required": ["api_version","request_id","server_time","type","room_id","error"],
+        "properties": {
+          "api_version": {"const":1},
+          "request_id": {"$ref":"#/components/schemas/Id"},
+          "server_time": {"$ref":"#/components/schemas/Instant"},
+          "type": {"const":"room.error"},
+          "room_id": {"$ref":"#/components/schemas/Id"},
+          "error": {"$ref":"#/components/schemas/Error"}
+        }
+      },
+      "RoomEvent": {
+        "oneOf": [
+          {"$ref":"#/components/schemas/Snapshot"},
+          {"$ref":"#/components/schemas/ScoreUpdated"},
+          {"$ref":"#/components/schemas/RoomFinished"},
+          {"$ref":"#/components/schemas/RoomError"}
+        ]
+      }
+    }
+  }
+}

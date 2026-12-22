@@ -1,0 +1,34 @@
+name: rokan
+description: ROKAN Android client
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/OFL.txt
+    - assets/practice.fa.json
+    - assets/fitness.fa.json
+    - assets/hero.webp
+    - assets/boxing.webp
+    - assets/mma.webp
+    - assets/strength.webp
+    - assets/arena.webp
+  fonts:
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/Vazirmatn.ttf

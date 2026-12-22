@@ -1,0 +1,7 @@
+asgiref==3.14.0
+Django==5.2.20
+psycopg[binary]==3.3.10
+redis==8.2.1
+sqlparse==0.6.1
+typing_extensions==4.16.0
+tzdata==2026.6; sys_platform == "win32"

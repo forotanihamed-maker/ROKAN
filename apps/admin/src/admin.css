@@ -1,0 +1,580 @@
+.admin-app {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.admin-app aside {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 32px 18px 24px;
+  background: #13161c;
+  border-inline-end: 1px solid var(--line);
+}
+.admin-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-inline-start: 16px;
+}
+.admin-app nav {
+  display: grid;
+  gap: 7px;
+}
+.admin-app :where(nav) button,
+.admin-foot p {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 16px;
+  color: var(--muted);
+  font-size: 15px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.admin-foot {
+  border-top: 1px solid var(--line);
+  margin-block-start: auto;
+  padding-top: 10px;
+}
+.admin-foot a,
+.admin-licence {
+  color: var(--muted);
+  font-size: 13px;
+  padding-inline-start: 16px;
+}
+.admin-licence {
+  display: none;
+}
+.admin {
+  width: 100%;
+  max-width: 1420px;
+  margin-inline: auto;
+  padding: 32px clamp(22px, 4vw, 65px) 60px;
+}
+.admin-top,
+.admin-top > div,
+.admin-badge,
+.admin-date,
+.admin-head,
+.admin-insight,
+.admin-link,
+.admin-btn,
+.admin-back,
+.admin-table button,
+.admin-search,
+.admin-notice,
+.admin-caption,
+.admin-sports span,
+.admin-detail dl div,
+.admin-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-top,
+.admin-head,
+.admin-insight,
+.admin-detail dl div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.admin-top {
+  padding-block-end: 24px;
+  margin-block-end: 25px;
+  border-block-end: 1px solid var(--line);
+}
+.admin h1 {
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 850;
+}
+.admin-badge {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #272b34;
+  color: #d5d9e2;
+  font-weight: 550;
+  max-width: max-content;
+}
+.admin-date,
+.admin-caption {
+  font-size: 14px;
+  color: var(--muted);
+}
+.admin h2 {
+  font-size: 19px;
+  font-weight: 770;
+}
+.admin-link {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 44px;
+}
+.admin-btn,
+.admin-back {
+  border: 1px solid #363b46;
+  background: var(--surface);
+  font-size: 14px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+.admin-back {
+  width: 44px;
+  justify-content: center;
+}
+.admin-sports {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-block: 16px 30px;
+}
+.admin-sports button {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #ffffff1a;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 20px 24px;
+  min-height: clamp(125px, 11vw, 155px);
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.admin-sports button::before,
+.admin-sports img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 30%;
+}
+.admin-sports img {
+  z-index: -2;
+  transition: transform 0.3s;
+}
+.admin-sports button::before {
+  content: "";
+  background: linear-gradient(270deg, #12151afa 0%, #12151ac9 34%, #12151a05 84%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-app .admin-sports button img,
+  .admin-app .admin-sports button:hover img {
+    transform: none;
+    transition: none;
+  }
+}
+.admin-sports strong {
+  font-size: clamp(21px, 1.8vw, 27px);
+  font-weight: 850;
+}
+.admin-sports span {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.admin-library,
+.admin-detail {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 20px;
+}
+.admin-head {
+  padding: 18px 24px;
+}
+.admin-head h2 span {
+  font-size: 13px;
+  color: var(--accent);
+  min-width: 25px;
+  text-align: center;
+  padding: 2px 6px;
+  background: #d0fa4712;
+  border-radius: 6px;
+}
+.admin-search {
+  background: #111319;
+  border: 1px solid #353b45;
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 0 14px;
+  color: var(--muted);
+  width: min(100%, 330px);
+}
+.admin-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  color: white;
+  font-size: 14px;
+}
+.admin-search input::placeholder {
+  color: var(--muted);
+}
+.admin-search:focus-within {
+  outline: 2px solid var(--accent);
+}
+.admin-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0 24px 18px;
+}
+.admin-filter button {
+  color: var(--muted);
+  padding: 8px 14px;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.admin-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: start;
+}
+.admin-table th,
+.admin-table td {
+  padding: 15px clamp(12px, 1.5vw, 24px);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.admin-table thead {
+  color: var(--muted);
+  background: #20242c;
+  font-size: 13px;
+}
+.admin-table thead th {
+  font-weight: 500;
+}
+.admin-table tbody tr {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.admin-table tbody tr:hover {
+  background: #ffffff05;
+}
+.admin-table button {
+  text-align: start;
+  font-weight: 660;
+  font-size: 15px;
+}
+.admin-table button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.admin-table img {
+  width: 58px;
+  height: 46px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.admin-table td:last-child,
+.admin-table th:last-child {
+  text-align: end;
+}
+.admin-table td svg {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.admin-tag {
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 8px;
+  padding: 3px 10px;
+  display: inline-block;
+}
+.admin-tag.boxing {
+  color: #ffb1ac;
+  background: #fc66581b;
+}
+.admin-tag.mma {
+  color: #aacbff;
+  background: #5894fc1b;
+}
+.admin-tag.bodybuilding {
+  color: #ffd098;
+  background: #fdab421b;
+}
+.admin-v {
+  display: none;
+}
+.admin-caption {
+  font-size: 13px;
+  padding: 16px 24px;
+}
+.admin-notice {
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 38px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+.admin-notice[role="alert"] {
+  color: var(--danger);
+}
+.admin-detail {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 30px;
+  padding: 24px;
+}
+.admin-detail img {
+  border-radius: 14px;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-position: 32% center;
+}
+.admin-detail h2 {
+  font-size: 24px;
+  margin-block: 14px;
+  overflow-wrap: anywhere;
+}
+.admin-detail dl div {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 15px;
+}
+.admin-detail dt {
+  color: var(--muted);
+}
+.admin-detail dd {
+  overflow-wrap: anywhere;
+}
+.admin-detail dd[dir="ltr"] {
+  font: 13px monospace;
+}
+
+/* Interactive states follow their corresponding base rules. */
+.admin-brand > span:last-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+.admin-sports button:hover img {
+  transform: scale(1.06);
+}
+.admin-filter button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #15190b;
+  font-weight: 750;
+}
+.admin-btn:hover,
+.admin-back:hover,
+.admin-filter button:hover,
+.admin-app nav button:hover {
+  background: #2a2e37;
+  color: white;
+}
+.admin-app nav button[aria-current="page"] {
+  background: rgba(208, 250, 71, 0.09);
+  color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .admin-app {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+  .admin-app aside {
+    padding-inline: 10px;
+  }
+  .admin-sports button {
+    padding-inline: 14px;
+  }
+  .admin-app nav button {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .admin {
+    padding-inline: 20px;
+  }
+  .admin-sports {
+    gap: 12px;
+  }
+  .admin-table th,
+  .admin-table td {
+    padding-inline: 10px;
+  }
+  .admin-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}
+@media (max-width: 900px) {
+  .admin-app {
+    display: block;
+  }
+  .admin-app aside {
+    position: static;
+    height: auto;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    gap: 16px;
+    padding: 18px 16px 10px;
+  }
+  .admin-brand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+  }
+  .admin-foot {
+    display: none;
+  }
+  .admin-licence {
+    display: block;
+    width: max-content;
+    padding: 20px 0 0;
+  }
+  .admin-app nav {
+    display: flex;
+    gap: 8px;
+  }
+  .admin-app nav button {
+    justify-content: center;
+    flex: 1;
+    min-height: 46px;
+    padding: 8px;
+  }
+  .admin {
+    padding-block: 20px;
+  }
+  .admin-top {
+    padding-block-end: 16px;
+    margin-block-end: 16px;
+  }
+}
+@media (max-width: 720px) {
+  .admin {
+    padding-inline: 16px;
+  }
+  .admin-sports {
+    gap: 9px;
+    margin-block: 12px 22px;
+  }
+  .admin-sports button {
+    min-height: 125px;
+    justify-content: end;
+    border-radius: 14px;
+    padding: 10px;
+    gap: 0;
+  }
+  .admin-sports button::before {
+    background: linear-gradient(0deg, #0e1015 0%, #0e101590 52%, transparent);
+  }
+  .admin-sports strong {
+    font-size: 17px;
+  }
+  .admin-sports span {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .admin-sports img {
+    object-position: 25% 30%;
+  }
+  .admin-table,
+  .admin-table tbody {
+    display: block;
+  }
+  .admin-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .admin-table tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    padding: 16px;
+    border-top: 1px solid var(--line);
+    border-bottom: none;
+  }
+  .admin-table th,
+  .admin-table td {
+    padding: 0;
+    align-self: center;
+  }
+  .admin-table th {
+    grid-column: 1 / 3;
+  }
+  .admin-table td {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .admin-table td:last-child {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .admin-v {
+    display: inline;
+  }
+  .admin-head,
+  .admin-caption {
+    padding: 14px 16px;
+  }
+  .admin-search {
+    width: 100%;
+  }
+  .admin-filter {
+    gap: 6px;
+    padding-inline: 14px;
+  }
+  .admin-filter button {
+    padding-inline: 10px;
+  }
+  .admin-detail {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+    gap: 18px;
+  }
+  .admin-detail img {
+    max-height: 210px;
+    object-position: 30% 30%;
+  }
+}
+@media (max-width: 520px) {
+  .admin-app nav {
+    gap: 3px;
+  }
+  .admin-sports button {
+    padding: 8px;
+  }
+  .admin-app nav button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 6px 2px;
+    flex-direction: column;
+  }
+  .admin h2 {
+    font-size: 17px;
+  }
+  .admin-sports strong {
+    font-size: 15px;
+  }
+  .admin-top > div {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .admin-date {
+    font-size: 13px;
+  }
+  .admin-head {
+    gap: 5px;
+  }
+  .admin-link {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,28 @@
+.preference-box, .pref-group { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; min-width: 0; overflow-wrap: anywhere; }
+.preference-box h3 { margin-block-start: 10px; font-size: 16px; }
+.preference-box .fit-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.preference-box bdi { font: 13px/1.7 monospace; color: var(--muted); user-select: all; }
+.pref-line, .pref-switch { display:flex; align-items:center; justify-content:space-between; gap: 12px; font-size: 14px; min-height: 48px; }
+.pref-line { flex-wrap:wrap; }
+.pref-switch { cursor:pointer; padding-block:8px; border-block-end: 1px solid var(--line); }
+.pref-switch input { appearance:none; cursor:pointer; width:42px; height:25px; flex:none; border-radius:20px; padding:4px; background:#484e59; }
+.pref-switch input::before { content:""; display:block; background:white; border-radius:50%; width:17px; height:17px; }
+.pref-switch input:checked { background:var(--accent); }
+.pref-switch input:checked::before { margin-inline-start:auto; background:var(--bg); }
+.pref-code { background:var(--bg); padding:12px 16px; border-radius:14px; display:grid; gap:5px; }
+.pref-line button,.pref-code button { min-height:42px; color:#decaff; font-size:14px; font-weight:700; justify-self:start; }
+.pref-line strong, .pref-switch:has(input:checked) { color:var(--accent); }
+.preference-box .fit-tabs button { font-size: 13px; padding: 4px; }
+.preference-box select { width:100%; min-width:0; border: 1px solid var(--line); background:var(--bg); padding:10px; border-radius:12px; font:inherit; color:inherit; }
+.preference-box .fit-ok { display:block; }
+.media-consent .pref-switch small { display:block; margin-top:5px; line-height:1.75; }
+.media-consent .pref-switch { align-items:flex-start; margin:0; gap:18px; }
+.media-consent .pref-switch input { margin-top:4px; }
+.media-consent .erase-start { color:#ffb19a; }
+.media-consent .erase-confirm { background:#ffb19a; color:var(--bg); }
+.media-consent h3 { margin:0 0 6px; }
+.media-consent .pref-group { gap:10px; }
+.media-consent form { min-width:0; }
+.receipt-confirmed { overflow-wrap:anywhere; color:var(--accent); line-height:1.9; user-select:text; }
+.fit-sync button[hidden] { display:none; }
+.fit-sync h2, .account-grid h2 { overflow-wrap:anywhere; }

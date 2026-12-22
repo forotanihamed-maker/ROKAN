@@ -1,0 +1,33 @@
+{
+  "name": "rokan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev:web": "vite apps/web --config vite.config.ts --port 5173 --strictPort",
+    "dev:admin": "vite apps/admin --config vite.config.ts --port 5174 --strictPort",
+    "lint": "biome lint apps/web/src apps/web/index.html apps/admin/src apps/admin/index.html packages/ui tests scripts/build-pages.mjs vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "build:web": "vite build apps/web --config vite.config.ts",
+    "build:pages": "node scripts/build-pages.mjs",
+    "build:admin": "vite build apps/admin --config vite.config.ts",
+    "build": "npm run build:web && npm run build:admin",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  }
+}
